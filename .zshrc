@@ -15,11 +15,6 @@ alias ls="lsd"
 alias lg="lazygit"
 alias yz="yazi"
 
-# Symlink omp to ~/.local/bin/pi (useful when tools want pi installed)
-if ! command -v pi &>/dev/null; then
-  ln -s "$HOME/.bun/bin/omp" "$HOME/.local/bin/pi"
-fi
-
 # Quick Commands
 alias :c="clear"
 alias :q="exit"

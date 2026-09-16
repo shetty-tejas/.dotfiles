@@ -78,7 +78,7 @@
       },
       "yazi"
     ],
-    "bun": ["@oh-my-pi/pi-coding-agent"],
+    "bun": ["@earendil-works/pi-coding-agent"],
     "nodejs": [
       "@herb-tools/language-server",
       "@tailwindcss/language-server",
