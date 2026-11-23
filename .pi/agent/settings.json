@@ -1,8 +1,11 @@
 {
-  "lastChangelogVersion": "0.85.1",
-  "theme": "dark",
+  "lastChangelogVersion": "1.5.2",
+  "theme": "system",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.6-luna",
+  "defaultModel": "gpt-6-luna",
+  "defaultTools": [
+    "+codemode"
+  ],
   "packages": [
     "git:github.com/obra/superpowers"
   ],
@@ -11,5 +14,6 @@
   },
   "showCacheMissNotices": true,
   "tuiMode": "fullscreen",
-  "fullscreenExitOutput": "transcript"
+  "fullscreenExitOutput": "transcript",
+  "deviceId": "c235a207-3b91-4ae6-aedc-5a0ee5c745ca"
 }

@@ -39,6 +39,10 @@
         "cask": true
       },
       "gmp",
+      {
+        "tool": "google-gemini",
+        "cask": true
+      },
       "harper",
       "helix",
       {

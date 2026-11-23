@@ -1,5 +1,5 @@
-.omp/*
-!.omp/agent/
+.pi/*
+!.pi/agent/
 
-.omp/agent/*
-!.omp/agent/config.yml
+.pi/agent/*
+!.pi/agent/config.yml
