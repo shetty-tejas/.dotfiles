@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "theme": "system",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6-luna",
@@ -12,8 +12,17 @@
   "terminal": {
     "showTerminalProgress": true
   },
-  "showCacheMissNotices": true,
   "tuiMode": "fullscreen",
   "fullscreenExitOutput": "transcript",
-  "deviceId": "c235a207-3b91-4ae6-aedc-5a0ee5c745ca"
+  "deviceId": "c235a207-3b91-4ae6-aedc-5a0ee5c745ca",
+  "enableInstallTelemetry": true,
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
+  }
 }

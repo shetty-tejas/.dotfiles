@@ -61,7 +61,7 @@ export HOMEBREW_PREFIX="/opt/homebrew"
 
 # PkgConfig Related Variables.
 lib_path="$HOMEBREW_PREFIX/opt"
-export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/bin/pkg-config:$lib_path/icu4c/lib/pkgconfig:$lib_path/curl/lib/pkgconfig:$lib_path/zlib/lib/pkgconfig"
+export PKG_CONFIG_PATH="$HOMEBREW_PREFIX/bin/pkg-config:$lib_path/icu4c@79/lib/pkgconfig:$lib_path/curl/lib/pkgconfig:$lib_path/zlib/lib/pkgconfig"
 
 # Ruby related Variables.
 export RUBY_YJIT_ENABLE="true"

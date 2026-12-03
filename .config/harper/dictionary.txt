@@ -4,11 +4,16 @@ BDD
 Clippy
 DigitalOcean
 Minitest
+NAND
+Nand2Tetris
 OKLCH
 OWASP
+Petzold
 Prati
 SvelteKit
 TODO
 Thorsten
+VC
+XNOR
 md
 uuid
