@@ -6,9 +6,6 @@
     "brew": {
       "install": "brew install${cask:+ --cask} $tool"
     },
-    "nodejs": {
-      "install": "npm install -g $tool${version:+@$version}"
-    },
     "bun": {
       "install": "bun install -g $tool${version:+@$version}"
     },
@@ -82,8 +79,8 @@
       },
       "yazi"
     ],
-    "bun": ["@earendil-works/pi-coding-agent"],
-    "nodejs": [
+    "bun": [
+      "@earendil-works/pi-coding-agent",
       "@herb-tools/language-server",
       "@tailwindcss/language-server",
       "bash-language-server",
