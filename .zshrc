@@ -3,6 +3,7 @@
 # ---------------------------------------------------------------------
 
 # PATH
+typeset -U path
 export PATH="/Library/Developer/CommandLineTools/usr/bin:$HOME/bin:$HOME/.local/bin:/usr/local/bin:$HOME/.bun/bin:$PATH"
 
 # Aliases
@@ -50,10 +51,9 @@ export FZF_DEFAULT_OPTS="${FZF_COLORS[*]}"
 
 
 # History Related Variables.
-export HISTSIZE=2500
 export HISTFILE="$HOME/.zsh_history"
+export HISTSIZE=25000
 export SAVEHIST=$HISTSIZE
-export HISTDUP="erase"
 
 # Homebrew Related Variables.
 export HOMEBREW_NO_ENV_HINTS="true"
@@ -102,7 +102,7 @@ zinit light Aloxaf/fzf-tab
 # Load fzf default keybindings (CTRL+R for history, CTRL+T for files, ALT+C for directories)
 zinit snippet https://github.com/junegunn/fzf/blob/master/shell/key-bindings.zsh
 
-zinit ice wait lucid atinit"ZINIT[COMPINIT_OPTS]=-C" atload"zicompinit; zicdreplay"
+zinit ice wait lucid
 zinit light zsh-users/zsh-syntax-highlighting
 
 zinit ice wait lucid blockf
@@ -115,21 +115,22 @@ zinit light zsh-users/zsh-autosuggestions
 # SHELL OPTIONS & STYLES
 # ---------------------------------------------------------------------
 setopt auto_cd
+setopt auto_pushd
+setopt pushd_ignore_dups
+setopt pushd_minus
 setopt globdots
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
+setopt hist_ignore_all_dups
+setopt hist_ignore_space
+setopt hist_reduce_blanks
+setopt share_history
 
 # Use Completion Cache
 zstyle ':completion::complete:*' use-cache on
 zstyle ':completion::complete:*' cache-path "$HOME/.zcompcache"
 
 # Interactive Completion Menu
-zstyle ':completion:*' menu select
+zstyle ':completion:*' menu no
 
 # Completion Grouping
 zstyle ':completion:*' group-name ''
@@ -150,11 +151,11 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:*' fzf-flags "${FZF_COLORS[@]}" '--border=rounded' '--layout=reverse'
 
 # Better completions for cd
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color=always -1 $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd --color=always -1 $realpath'
 
 # Better completions for cat
 zstyle ':fzf-tab:complete:(cat|bat|nano|vim|nvim|hx):*' fzf-preview \
-  'bat --color=always --style=numbers,changes --line-range=:500 $realpath'
+  'if [[ -d $realpath ]]; then lsd --color=always -1 $realpath; else bat --color=always --style=numbers,changes --line-range=:500 $realpath; fi'
 
 # ---------------------------------------------------------------------
 # EXTERNAL TOOLS & COMPLETIONS

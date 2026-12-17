@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "system",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6-luna",
@@ -24,5 +24,6 @@
   },
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
-  }
+  },
+  "radiusIntroShown": true
 }

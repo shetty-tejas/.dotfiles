@@ -2,6 +2,7 @@ ActiveJob
 ActiveRecord
 BDD
 Clippy
+DFF
 DigitalOcean
 Minitest
 NAND
@@ -16,4 +17,5 @@ Thorsten
 VC
 XNOR
 md
+mux
 uuid
