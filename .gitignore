@@ -1,5 +1,5 @@
 .pi/*
-!.pi/agent/
+!.pi/agent/settings.json
 
 .pi/agent/*
 !.pi/agent/config.yml

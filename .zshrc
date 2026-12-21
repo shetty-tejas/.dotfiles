@@ -26,7 +26,6 @@ bindkey -v
 bindkey "^k" history-search-backward
 bindkey "^j" history-search-forward
 
-
 # Variables
 
 # XDG Specific Variables.
@@ -35,20 +34,19 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # Shell Related Variables.
 export CLICOLOR=1
-export EDITOR="hx"
+export EDITOR="ms"
 
 # FZF Related Variables.
 FZF_COLORS=(
-  '--color=bg:-1,bg+:#313244,spinner:#f5e0dc,hl:#f38ba8'
-  '--color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc'
-  '--color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8'
+	'--color=bg:-1,bg+:#313244,spinner:#f5e0dc,hl:#f38ba8'
+	'--color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc'
+	'--color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8'
 )
 export FZF_CTRL_R_OPTS="
   --preview 'echo {}' --preview-window up:3:hidden:wrap
   --bind 'ctrl-/:toggle-preview'
   --exact"
 export FZF_DEFAULT_OPTS="${FZF_COLORS[*]}"
-
 
 # History Related Variables.
 export HISTFILE="$HOME/.zsh_history"
@@ -80,8 +78,8 @@ export ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
 
 # Download Zinit if doesn't exist in the system.
 if [ ! -d "$ZINIT_HOME" ]; then
-  mkdir -p "$ZINIT_HOME"
-  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+	mkdir -p "$ZINIT_HOME"
+	git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
 
 # Sourcing Zinit.
@@ -155,7 +153,7 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'lsd --color=always -1 $realpath'
 
 # Better completions for cat
 zstyle ':fzf-tab:complete:(cat|bat|nano|vim|nvim|hx):*' fzf-preview \
-  'if [[ -d $realpath ]]; then lsd --color=always -1 $realpath; else bat --color=always --style=numbers,changes --line-range=:500 $realpath; fi'
+	'if [[ -d $realpath ]]; then lsd --color=always -1 $realpath; else bat --color=always --style=numbers,changes --line-range=:500 $realpath; fi'
 
 # ---------------------------------------------------------------------
 # EXTERNAL TOOLS & COMPLETIONS
@@ -166,17 +164,17 @@ zinit ice wait lucid
 zinit snippet OMZP::mise
 
 # Compile autocompletions dump
-autoload -Uz compinit;
+autoload -Uz compinit
 if [ "$(date +'%j')" != "$(stat -f '%Sm' -t '%j' ~/.zcompdump 2>/dev/null)" ]; then
-  compinit
+	compinit
 else
-  compinit -C
+	compinit -C
 fi
 
 # Tell Zinit to catch up on completions in the background
 zinit cdreplay -q
 
-# Automatically precompile .zshrc to bytecode if it changed
+# Precompile .zshrc to byte-code if it changed
 if [[ -s "$HOME/.zshrc" && (! -s "$HOME/.zshrc.zwc" || "$HOME/.zshrc" -nt "$HOME/.zshrc.zwc") ]]; then
-  zcompile "$HOME/.zshrc"
+	zcompile "$HOME/.zshrc"
 fi

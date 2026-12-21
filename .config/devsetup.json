@@ -4,24 +4,24 @@
       "install": "go install $tool@${version:-latest}"
     },
     "brew": {
-      "install": "brew install${cask:+ --cask} $tool"
+      "install": "brew install${cask:+ --cask} $tool${version:+@$version}"
     },
     "bun": {
       "install": "bun install -g $tool${version:+@$version}"
     },
     "ruby": {
       "install": "gem install $tool"
+    },
+    "rust": {
+      "install": "rustup component add $tool"
     }
   },
   "tools": {
     "golang": [
       "github.com/docker/docker-language-server/cmd/docker-language-server",
       "github.com/go-delve/delve/cmd/dlv",
-      "github.com/gohugoio/gotmplfmt",
-      "github.com/golangci/golangci-lint/v2/cmd/golangci-lint",
-      "github.com/nametake/golangci-lint-langserver",
-      "golang.org/x/tools/cmd/goimports",
-      "golang.org/x/tools/gopls"
+      "golang.org/x/tools/gopls",
+      "mvdan.cc/sh/v3/cmd/shfmt"
     ],
     "brew": [
       "bat",
@@ -40,31 +40,28 @@
         "tool": "google-gemini",
         "cask": true
       },
-      "harper",
-      "helix",
-      {
-        "tool": "iina",
-        "cask": true
-      },
       "icu4c",
       "imagemagick",
       "jq",
       "lazygit",
       "lsd",
-      "m4",
-      "markdown-oxide",
       "mise",
+      "mitos",
       "ncdu",
       {
         "tool": "open-design",
         "cask": true
       },
-      "openssl@3",
+      {
+        "tool": "openssl",
+        "version": "4"
+      },
       "pkg-config",
       "poppler",
       "readline",
       "resvg",
       "ripgrep",
+      "rumdl",
       "scooter",
       "shellcheck",
       "stow",
@@ -81,21 +78,16 @@
     ],
     "bun": [
       "@earendil-works/pi-coding-agent",
-      "@herb-tools/language-server",
-      "@tailwindcss/language-server",
       "bash-language-server",
-      "eslint",
-      "prettier",
-      "prettier-plugin-svelte",
-      "svelte-language-server",
-      "typescript",
-      "typescript-language-server",
-      {
-        "tool": "vscode-langservers-extracted",
-        "version": "4.8"
-      },
+      "vscode-langservers-extracted",
       "yaml-language-server"
     ],
-    "ruby": ["ruby-lsp", "rubocop"]
+    "ruby": [
+      "ruby-lsp",
+      "rubocop"
+    ],
+    "rust": [
+      "rust-analyzer"
+    ]
   }
 }
