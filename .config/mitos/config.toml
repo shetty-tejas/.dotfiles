@@ -3,6 +3,7 @@ theme = "transparent_mocha"
 [editor]
 icons = true
 line-number = "relative"
+restore-session = false
 text-width = 180
 
 [editor.bufferline]
@@ -36,12 +37,6 @@ other-lines = "warning"
 [editor.inline-blame]
 show = "cursor-line"
 
-[editor.file-explorer]
-follow-symlinks = true
-
-[editor.file-picker]
-hidden = false
-
 [editor.files.auto-save]
 focus-lost = true
 after-delay.enable = true
@@ -49,6 +44,15 @@ after-delay.enable = true
 [editor.files.save]
 trim-final-newlines = true
 trim-trailing-whitespace = true
+
+[editor.file-explorer]
+follow-symlinks = true
+
+[editor.file-picker]
+hidden = false
+
+[editor.history]
+commands = true
 
 [editor.indent-guides]
 render = true
